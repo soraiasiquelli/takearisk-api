@@ -7,6 +7,7 @@ import com.soraia.takearisk.models.AnaliseCredito;
 import com.soraia.takearisk.models.EnumEmprego;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -20,6 +21,7 @@ public class ClienteConsole {
     ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule());
     HttpClient httpClient = HttpClient.newHttpClient();
 
+
     public Cliente lerDadosCliente() {
         Cliente cliente = new Cliente();
 
@@ -30,10 +32,10 @@ public class ClienteConsole {
         cliente.setIdade(Integer.parseInt(leitura.nextLine()));
 
         System.out.println("Digite a renda do cliente:");
-        cliente.setRenda(Double.parseDouble(leitura.nextLine()));
+        cliente.setRenda(new BigDecimal(leitura.nextLine()));
 
         System.out.println("Digite o total de dívidas do cliente:");
-        cliente.setDividas(Double.parseDouble(leitura.nextLine()));
+        cliente.setDividas(new BigDecimal(leitura.nextLine()));
 
         System.out.println("Digite o tipo de emprego (CLT, PJ, ESTAG):");
         String tipoEmprego = leitura.nextLine();
@@ -41,6 +43,7 @@ public class ClienteConsole {
 
         return cliente;
     }
+
 
     public Cliente enviarRequisicaoCliente(Cliente cliente) throws IOException, InterruptedException {
         String json = mapper.writeValueAsString(cliente);
