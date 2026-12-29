@@ -9,4 +9,4 @@ jobs:
 
     steps:
       - name: Run a one-line script
-        run: "Olá! A aplicação foi atualizada"
+        run: echo "Olá! A aplicação foi atualizada"
