@@ -84,10 +84,20 @@
 
 	<build>
 		<plugins>
+
+			<!-- Plugin do Spring Boot -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+
+			<!-- Análise de vulnerabilidades -->
+			<plugin>
+				<groupId>org.owasp</groupId>
+				<artifactId>dependency-check-maven</artifactId>
+				<version>13.1.0</version>
+			</plugin>
+
 		</plugins>
 
 		<finalName>takearisk-api</finalName>
